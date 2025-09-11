@@ -51,3 +51,7 @@ def encode(x, other):
         for frame in (x, other):
             frame[col] = pd.Categorical(frame[col], categories=levels).codes
     return x, other
+
+
+def enrich(x):
+    return x.assign(tempo_proxy=x.RhythmScore*x.Energy, vocal_energy=x.VocalContent*x.Energy)
