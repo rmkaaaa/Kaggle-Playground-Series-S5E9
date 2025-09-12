@@ -55,3 +55,9 @@ def encode(x, other):
 
 def enrich(x):
     return x.assign(tempo_proxy=x.RhythmScore*x.Energy, vocal_energy=x.VocalContent*x.Energy)
+
+
+def reference():
+    if METRIC == "rmse":
+        return DummyRegressor()
+    return DummyClassifier(strategy="prior")
