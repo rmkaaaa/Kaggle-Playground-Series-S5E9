@@ -74,3 +74,12 @@ def boost():
                early_stopping=False)
 
 MODELS = {"constant": reference, "tree": tree, "boost": boost, "extended": boost}
+
+
+def predict(name, x, y, other):
+    if name == "extended":
+        x, other = enrich(x), enrich(other)
+    x, other = encode(x, other)
+    model = MODELS[name]()
+    model.fit(x, y)
+    return model.predict(other) if METRIC == "rmse" else model.predict_proba(other)[:, 1]
