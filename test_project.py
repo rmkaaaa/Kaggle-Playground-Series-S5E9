@@ -54,3 +54,8 @@ class Checks(unittest.TestCase):
     def test_bounds(self):
         y = x[t.TARGET]
         self.assertTrue(out[t.TARGET].between(y.min()-1e-6, y.max()+1e-6).all())
+
+    def test_features(self):
+        a, _, b = t.split_target(x.copy(), t.read("test"))
+        self.assertFalse({"id", t.TARGET}.intersection(a.columns))
+        self.assertTrue(t.enrich(a).columns.equals(t.enrich(b).columns))
