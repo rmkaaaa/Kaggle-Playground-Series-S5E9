@@ -15,4 +15,6 @@ The extended model adds `tempo_proxy=x.RhythmScore*x.Energy, vocal_energy=x.Voca
 | boost | 26.4411110 |
 | extended | 26.4405363 |
 
+The gain over the mean is under 0.01 BPM. More splits are needed before attributing it to rhythm or energy.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
