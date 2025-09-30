@@ -8,4 +8,11 @@ A fixed 20% split (seed 42) is shared by all candidates. Classification splits p
 
 The extended model adds `tempo_proxy=x.RhythmScore*x.Energy, vocal_energy=x.VocalContent*x.Energy` to the original predictors.
 
+| Model | RMSE |
+|---|---:|
+| constant | 26.4453571 |
+| tree | 26.4464492 |
+| boost | 26.4411110 |
+| extended | 26.4405363 |
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
